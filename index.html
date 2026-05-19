@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="topbar">
+        <h2>StudyFlow AI</h2>
+        <nav>
+            <span class="tab active" data-target="dashboard">Dashboard</span>
+            <span class="tab" data-target="history">History</span>
+            <span class="tab" data-target="resources">Resources</span>
+        </nav>
+    </header>
+    <div class="container">
+        <aside class="planner-engine">
+            <h3><span class="icon">⚙️</span> Planner Engine</h3>
+            <div class="input-group">
+                <label>SUBJECT NAME</label>
+                <input type="text" id="subjName" placeholder="e.g. Data Structures">
+            </div>
+            <div class="input-group">
+                <label>DIFFICULTY LEVEL</label>
+                <div class="diff-buttons">
+                    <button class="diff-btn" data-val="easy">Easy</button>
+                    <button class="diff-btn" data-val="medium">Medium</button>
+                    <button class="diff-btn active" data-val="hard">Hard</button>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>DAYS REMAINING <span id="daysVal" class="val">14 days</span></label>
+                <input type="number" id="days" value="14" min="1">
+            </div>
+            <div class="input-group">
+                <label>STUDY HOURS <span id="hoursVal" class="val">4.5h</span></label>
+                <input type="range" id="hours" min="1" max="12" step="0.5" value="4.5">
+            </div>
+            <button id="generateBtn" class="primary-btn">Generate Schedule ✨</button>
+            <div class="insight-box">
+                <span class="bulb">💡</span>
+                <p><strong>AI INSIGHT</strong><br>Hard subjects are best tackled in your 9 AM focus peak.</p>
+            </div>
+        </aside>
+        
+        <main class="timeline-area" id="view-dashboard">
+            <div class="timeline-header">
+                <h3>Optimized Timeline</h3>
+            </div>
+            <p class="subtitle">Priority flow for the next 7 days</p>
+            <div id="timelineContainer" class="timeline-list">
+                <p style="color:#888;text-align:center;padding:20px;">Add subjects to generate AI timeline.</p>
+            </div>
+            <div class="progress-section">
+                <div class="prog-header"><h3>Cycle Progress</h3><h2 id="progressPct">0%</h2></div>
+                <div class="progress-bar"><div class="fill" id="progFill" style="width:0%"></div></div>
+                <div class="stats">
+                    <div class="stat-box"><strong><span id="tasksDone">0</span>/<span id="totalTasks">0</span></strong><br>DONE</div>
+                    <div class="stat-box"><strong><span id="hrsInvested">0</span>h</strong><br>INVESTED</div>
+                    <div class="stat-box"><strong><span id="focusScore">0</span></strong><br>FOCUS SCORE</div>
+                </div>
+            </div>
+        </main>
+
+        <main class="timeline-area" id="view-history" style="display:none;">
+            <h3>Study History</h3>
+            <p class="subtitle">Log of completed subjects</p>
+            <div id="historyContainer" class="timeline-list">
+                <p style="color:#888;text-align:center;padding:20px;">No completed subjects yet.</p>
+            </div>
+        </main>
+
+        <main class="timeline-area" id="view-resources" style="display:none;">
+            <h3>AI Recommended Resources</h3>
+            <p class="subtitle">Curated links based on your subjects</p>
+            <div id="resourcesContainer" class="timeline-list">
+                <p style="color:#888;text-align:center;padding:20px;">Add subjects to generate resources.</p>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
